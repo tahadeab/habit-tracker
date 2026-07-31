@@ -1,0 +1,30 @@
+{
+  "last_reminder": 0,
+  "cached_at": 1785491578870,
+  "version": "6.19.3",
+  "cli_path": "C:\\Users\\O2\\Documents\\trae_projects\\habit_tracker\\server\\node_modules\\prisma\\build\\index.js",
+  "output": {
+    "product": "prisma",
+    "previous_version": "6.19.3",
+    "checkpoint_version": 4,
+    "local_timestamp_without_timezone": "2026-07-31T12:52:56Z",
+    "current_version": "7.9.1",
+    "current_release_date": 1785160149,
+    "client_event_id": "18565399-9ee9-4706-811b-4e549ce01c20",
+    "current_download_url": "https://github.com/prisma/prisma",
+    "package": "prisma",
+    "release_tag": "latest",
+    "install_command": "npm install --save-dev prisma",
+    "schema_providers": [
+      "postgresql"
+    ],
+    "schema_preview_features": [],
+    "schema_generators_providers": [
+      "prisma-client-js"
+    ],
+    "current_changelog_url": "https://github.com/prisma/prisma",
+    "outdated": true,
+    "project_website": "https://prisma.io",
+    "alerts": []
+  }
+}

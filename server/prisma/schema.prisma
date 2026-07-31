@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ScheduleType {
+  daily
+  weekdays
+  times_per_week
+}
+
+model User {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String   @unique
+  passwordHash String
+  timezone     String   @default("UTC")
+  createdAt    DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(6)
+
+  habits Habit[]
+
+  @@map("users")
+}
+
+model Habit {
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String    @db.Uuid
+  name       String
+  startDate  DateTime  @db.Date
+  archivedAt DateTime? @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt  DateTime  @updatedAt @db.Timestamptz(6)
+
+  user        User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  schedules   HabitScheduleVersion[]
+  completions HabitCompletion[]
+
+  @@index([userId])
+  @@map("habits")
+}
+
+model HabitScheduleVersion {
+  id            String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  habitId       String       @db.Uuid
+  effectiveFrom DateTime     @db.Date
+  type          ScheduleType
+  params        Json
+  createdAt     DateTime     @default(now()) @db.Timestamptz(6)
+
+  habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, effectiveFrom])
+  @@index([habitId])
+  @@map("habit_schedule_versions")
+}
+
+model HabitCompletion {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  habitId     String   @db.Uuid
+  completedOn DateTime @db.Date
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+
+  habit Habit @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, completedOn])
+  @@index([habitId])
+  @@map("habit_completions")
+}
