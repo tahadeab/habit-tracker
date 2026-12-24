@@ -1,53 +1,106 @@
-# React + TypeScript + Vite
+# Habit Tracker 📅
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vite.dev)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?style=flat&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Express](https://img.shields.io/badge/Express-5-000000?style=flat&logo=express&logoColor=white)](https://expressjs.com)
+[![Prisma](https://img.shields.io/badge/Prisma-6-2D3748?style=flat&logo=prisma&logoColor=white)](https://www.prisma.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Currently, two official plugins are available:
+A full-stack **habit tracking web app**: plan daily, weekday or weekly habits, check them off on the **Today** page, and review your consistency on the **Stats** page.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Today view** — check in on habits scheduled for today
+- **Habit management** — create, edit and archive habits with versioned schedules:
+  - Daily
+  - Specific weekdays
+  - *N* times per week
+- **Statistics** — streaks, completion history and progress insights
+- **Local persistence** in the browser, with an optional **REST API** (`server/`)
+- **Auth** — email + password with JWT, bcrypt password hashing and `helmet` security headers
+- **PostgreSQL + Prisma** data model: `User`, `Habit`, `HabitScheduleVersion`, `HabitCompletion`
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## 🛠️ Tech Stack
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+| Layer | Technology |
+|---|---|
+| Frontend | React 19 · TypeScript · Vite · React Router · Tailwind CSS 4 |
+| State | React Context (`AppStateProvider`) |
+| Backend (`server/`) | Express 5 · TypeScript · Prisma ORM · JWT · bcryptjs · helmet |
+| Database | PostgreSQL (works with Supabase / Neon / any managed Postgres) |
+| Lint | Oxlint |
+| Deployment | Vercel (frontend, SPA rewrites in `vercel.json`) |
+
+---
+
+## 📁 Project Structure
+
+```
+├── src/
+│   ├── pages/          # TodayPage · HabitsPage · StatsPage
+│   ├── domain/         # progress, schedule, types
+│   ├── state/          # AppStateProvider, persistence
+│   └── lib/            # date & id helpers
+├── server/
+│   ├── prisma/         # schema.prisma
+│   └── src/            # auth, routes, middleware
+├── vercel.json         # SPA rewrites
+└── package.json
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
 
-## Backend (Node.js + Postgres)
+## 🚀 Getting Started
 
-This repo includes a Node.js API in [server/](file:///c:/Users/O2/Documents/trae_projects/habit_tracker/server) using Express + Prisma, targeting a Postgres database (Supabase Postgres recommended).
+### Frontend
 
-### Setup
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build to dist/
+```
 
-- Copy [server/.env.example](file:///c:/Users/O2/Documents/trae_projects/habit_tracker/server/.env.example) to `server/.env`
-- Fill in `DATABASE_URL` and `DIRECT_URL` from your Supabase project
-- Set `JWT_SECRET` to a random string
-
-### Run API
+### Backend (optional)
 
 ```bash
 cd server
 npm install
+cp .env.example .env   # fill in your values
+npm run prisma:generate
 npm run db:migrate
-npm run dev
+npm run dev            # http://localhost:3001
 ```
 
-The frontend is configured to proxy `/api/*` to `http://localhost:3001` in dev via [vite.config.ts](file:///c:/Users/O2/Documents/trae_projects/habit_tracker/vite.config.ts).
+**Environment variables** (`server/.env`):
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE?pgbouncer=true&connection_limit=1"
+DIRECT_URL="postgresql://USER:PASSWORD@HOST:PORT/DATABASE"
+JWT_SECRET="change-me"
+PORT="3001"
+WEB_ORIGIN="http://localhost:5173"
+```
+
+### Deploy on Vercel
+
+The frontend includes `vercel.json` with SPA rewrites, so it can be deployed directly:
+
+```bash
+npx vercel
+```
+
+Host the API separately (Render, Railway, Fly.io) with a managed PostgreSQL database.
+
+---
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE).
+
+**Author:** Taha Dhiab · [github.com/tahadeab-ai](https://github.com/tahadeab-ai)
