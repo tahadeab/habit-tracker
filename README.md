@@ -1,4 +1,6 @@
-# Habit Tracker ≡ƒôà
+# Habit Tracker Γëí╞Æ├┤├á
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-tahadeab.github.io%2Fhabit--tracker-2ea44f?style=flat&logo=githubpages&logoColor=white)](https://tahadeab.github.io/habit-tracker/)
 
 [![CI](https://github.com/tahadeab/habit-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/habit-tracker/actions/workflows/ci.yml)
 
@@ -14,51 +16,51 @@ A full-stack **habit tracking web app**: plan daily, weekday or weekly habits, c
 
 ---
 
-## Γ£¿ Features
+## ╬ô┬ú┬┐ Features
 
-- **Today view** ΓÇö check in on habits scheduled for today
-- **Habit management** ΓÇö create, edit and archive habits with versioned schedules:
+- **Today view** ╬ô├ç├╢ check in on habits scheduled for today
+- **Habit management** ╬ô├ç├╢ create, edit and archive habits with versioned schedules:
   - Daily
   - Specific weekdays
   - *N* times per week
-- **Statistics** ΓÇö streaks, completion history and progress insights
+- **Statistics** ╬ô├ç├╢ streaks, completion history and progress insights
 - **Local persistence** in the browser, with an optional **REST API** (`server/`)
-- **Auth** ΓÇö email + password with JWT, bcrypt password hashing and `helmet` security headers
+- **Auth** ╬ô├ç├╢ email + password with JWT, bcrypt password hashing and `helmet` security headers
 - **PostgreSQL + Prisma** data model: `User`, `Habit`, `HabitScheduleVersion`, `HabitCompletion`
 
 ---
 
-## ≡ƒ¢á∩╕Å Tech Stack
+## Γëí╞Æ┬ó├íΓê⌐Γòò├à Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Frontend | React 19 ┬╖ TypeScript ┬╖ Vite ┬╖ React Router ┬╖ Tailwind CSS 4 |
+| Frontend | React 19 Γö¼Γòû TypeScript Γö¼Γòû Vite Γö¼Γòû React Router Γö¼Γòû Tailwind CSS 4 |
 | State | React Context (`AppStateProvider`) |
-| Backend (`server/`) | Express 5 ┬╖ TypeScript ┬╖ Prisma ORM ┬╖ JWT ┬╖ bcryptjs ┬╖ helmet |
+| Backend (`server/`) | Express 5 Γö¼Γòû TypeScript Γö¼Γòû Prisma ORM Γö¼Γòû JWT Γö¼Γòû bcryptjs Γö¼Γòû helmet |
 | Database | PostgreSQL (works with Supabase / Neon / any managed Postgres) |
 | Lint | Oxlint |
 | Deployment | Vercel (frontend, SPA rewrites in `vercel.json`) |
 
 ---
 
-## ≡ƒôü Project Structure
+## Γëí╞Æ├┤├╝ Project Structure
 
 ```
-Γö£ΓöÇΓöÇ src/
-Γöé   Γö£ΓöÇΓöÇ pages/          # TodayPage ┬╖ HabitsPage ┬╖ StatsPage
-Γöé   Γö£ΓöÇΓöÇ domain/         # progress, schedule, types
-Γöé   Γö£ΓöÇΓöÇ state/          # AppStateProvider, persistence
-Γöé   ΓööΓöÇΓöÇ lib/            # date & id helpers
-Γö£ΓöÇΓöÇ server/
-Γöé   Γö£ΓöÇΓöÇ prisma/         # schema.prisma
-Γöé   ΓööΓöÇΓöÇ src/            # auth, routes, middleware
-Γö£ΓöÇΓöÇ vercel.json         # SPA rewrites
-ΓööΓöÇΓöÇ package.json
+╬ô├╢┬ú╬ô├╢├ç╬ô├╢├ç src/
+╬ô├╢├⌐   ╬ô├╢┬ú╬ô├╢├ç╬ô├╢├ç pages/          # TodayPage Γö¼Γòû HabitsPage Γö¼Γòû StatsPage
+╬ô├╢├⌐   ╬ô├╢┬ú╬ô├╢├ç╬ô├╢├ç domain/         # progress, schedule, types
+╬ô├╢├⌐   ╬ô├╢┬ú╬ô├╢├ç╬ô├╢├ç state/          # AppStateProvider, persistence
+╬ô├╢├⌐   ╬ô├╢├╢╬ô├╢├ç╬ô├╢├ç lib/            # date & id helpers
+╬ô├╢┬ú╬ô├╢├ç╬ô├╢├ç server/
+╬ô├╢├⌐   ╬ô├╢┬ú╬ô├╢├ç╬ô├╢├ç prisma/         # schema.prisma
+╬ô├╢├⌐   ╬ô├╢├╢╬ô├╢├ç╬ô├╢├ç src/            # auth, routes, middleware
+╬ô├╢┬ú╬ô├╢├ç╬ô├╢├ç vercel.json         # SPA rewrites
+╬ô├╢├╢╬ô├╢├ç╬ô├╢├ç package.json
 ```
 
 ---
 
-## ≡ƒÜÇ Getting Started
+## Γëí╞Æ├£├ç Getting Started
 
 ### Frontend
 
@@ -101,8 +103,8 @@ Host the API separately (Render, Railway, Fly.io) with a managed PostgreSQL data
 
 ---
 
-## ≡ƒôä License
+## Γëí╞Æ├┤├ñ License
 
-MIT ΓÇö see [LICENSE](LICENSE).
+MIT ╬ô├ç├╢ see [LICENSE](LICENSE).
 
-**Author:** Taha Dhiab ┬╖ [github.com/tahadeab-ai](https://github.com/tahadeab-ai)
+**Author:** Taha Dhiab Γö¼Γòû [github.com/tahadeab-ai](https://github.com/tahadeab-ai)
