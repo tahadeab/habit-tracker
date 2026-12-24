@@ -2,6 +2,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-tahadeab.github.io%2Fhabit--tracker-2ea44f?style=flat&logo=githubpages&logoColor=white)](https://tahadeab.github.io/habit-tracker/)
 [![Release](https://img.shields.io/github/v/release/tahadeab/habit-tracker?style=flat&logo=github)](https://github.com/tahadeab/habit-tracker/releases/latest)
+[![CodeQL](https://github.com/tahadeab/habit-tracker/actions/workflows/codeql.yml/badge.svg)](https://github.com/tahadeab/habit-tracker/actions/workflows/codeql.yml)
 
 [![CI](https://github.com/tahadeab/habit-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/tahadeab/habit-tracker/actions/workflows/ci.yml)
 
